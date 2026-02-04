@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Spend Predictor | Business Analytics</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container">
+        <header>
+            <div class="logo">
+                <h1>Customer Spend Predictor</h1>
+            </div>
+            <p class="subtitle">Predict individual customer revenue for the next 30 days</p>
+        </header>
+
+        <section class="prediction-card">
+            <form id="prediction-form">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="recency">Recency (Days)</label>
+                        <input type="number" id="recency" placeholder="e.g. 15" required min="0">
+                        <small>Days since last order</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="tenure">Tenure (Days)</label>
+                        <input type="number" id="tenure" placeholder="e.g. 365" required min="0">
+                        <small>Days since first order</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="frequency">Frequency (Total Orders)</label>
+                        <input type="number" id="frequency" placeholder="e.g. 8" required min="1">
+                        <small>Historical number of unique invoices</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="unique_items">Unique Items</label>
+                        <input type="number" id="unique_items" placeholder="e.g. 42" required min="1">
+                        <small>Number of distinct products bought</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="total_quantity">Total Quantity</label>
+                        <input type="number" id="total_quantity" placeholder="e.g. 150" required min="1">
+                        <small>Total items purchased</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="monetary">Monetary (Total Spent)</label>
+                        <input type="number" id="monetary" placeholder="e.g. 1250.50" step="0.01" required min="0">
+                        <small>Cumulative lifetime purchase value</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="max_order_spend">Max Order Spend</label>
+                        <input type="number" id="max_order_spend" placeholder="e.g. 450.00" step="0.01" required
+                            min="0">
+                        <small>Largest single transaction value</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="inter_purchase_time">Inter-Purchase Time</label>
+                        <input type="number" id="inter_purchase_time" placeholder="e.g. 30" required min="0">
+                        <small>Avg days between orders</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="purchase_volatility">Purchase Volatility</label>
+                        <input type="number" id="purchase_volatility" placeholder="e.g. 45.5" required min="0"
+                            step="0.1">
+                        <small>Std dev of order values</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="avg_order_value">Avg Order Value</label>
+                        <input type="number" id="avg_order_value" placeholder="e.g. 156.31" step="0.01" required
+                            min="0">
+                        <small>Average spend per transaction</small>
+                    </div>
+                    <div class="input-group checkbox-group">
+                        <label for="is_uk">UK Customer?</label>
+                        <input type="checkbox" id="is_uk" checked>
+                    </div>
+
+
+                </div>
+
+                <button type="submit" id="predict-btn">
+                    <span class="btn-text">Generate Prediction</span>
+                    <span class="loader"></span>
+                </button>
+            </form>
+
+            <div id="result-container" class="hidden">
+                <div class="divider"></div>
+                <div class="result-content">
+                    <h3>30-Day Revenue Forecast</h3>
+                    <div class="prediction-value">$<span id="prediction-amount">0.00</span></div>
+                    <p class="result-label">Estimated spend based on historical behavior.</p>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <script src="static/app.js"></script>
+</body>
+
+</html>
